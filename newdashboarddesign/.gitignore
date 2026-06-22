@@ -1,0 +1,6 @@
+.vs/
+bin/
+obj/
+newdashboarddesign.csproj.user
+*.suo
+env.config
