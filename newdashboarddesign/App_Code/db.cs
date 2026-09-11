@@ -3,30 +3,36 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using Microsoft.ApplicationBlocks.Data;
 
 /// <summary>
 /// Summary description for db
 /// </summary>
-public class db
+/// 
+
+namespace NewDashboard
 {
-    protected SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["Mydatabaseconnection"].ConnectionString);
+    public class db
+    {
+        protected SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["Mydatabaseconnection"].ConnectionString);
 
 
-    protected void OpenConnection()
-    {
-        if (con.State == ConnectionState.Closed)
-            con.Open();
-    }
-    protected void CloseConnection()
-    {
-        if (con.State == ConnectionState.Open)
-            con.Close();
-    }
-    public static string Connection()
-    {
-        string s = string.Empty;
-        s = ConfigurationManager.ConnectionStrings["DataContext"].ConnectionString;
-        return s;
-    }
+        protected void OpenConnection()
+        {
+            if (con.State == ConnectionState.Closed)
+                con.Open();
+        }
+        protected void CloseConnection()
+        {
+            if (con.State == ConnectionState.Open)
+                con.Close();
+        }
+        public static string Connection()
+        {
+            string s = string.Empty;
+            s = ConfigurationManager.ConnectionStrings["DataContext"].ConnectionString;
+            return s;
+        }
 
+    }
 }

@@ -3,113 +3,118 @@ using System.Data;
 using System.Data.SqlClient;
 using Microsoft.ApplicationBlocks.Data;
 
-public class Inventory_System : db
+
+
+namespace NewDashboard  // <--- ADD THIS LINE
 {
-    DataSet ds;
-    SqlParameter[] param;
-
-    public Inventory_System()
+    public class Inventory_System : db
     {
-    }
+        DataSet ds;
+        SqlParameter[] param;
 
-    // ==========================
-    // Dashboard Main Data
-    // ==========================
+        public Inventory_System()
+        {
+        }
 
-    public DataSet INV_DashboardInvoiceCounttest1_New(
-        string UserCode,
-        string Region,
-        string productID,
-        string branchid,
-        string RegionName)
-    {
-        param = new SqlParameter[5];
+        // ==========================
+        // Dashboard Main Data
+        // ==========================
 
-        param[0] = new SqlParameter("@UserCode", UserCode);
-        param[1] = new SqlParameter("@RegionID", Region);
-        param[2] = new SqlParameter("@productID", productID);
-        param[3] = new SqlParameter("@branchid", branchid);
-        param[4] = new SqlParameter("@RegionName", RegionName);
+        public DataSet INV_DashboardInvoiceCounttest1_New(
+            string UserCode,
+            string Region,
+            string productID,
+            string branchid,
+            string RegionName)
+        {
+            param = new SqlParameter[5];
 
-        return SqlHelper.ExecuteDataset(
-            con,
-            CommandType.StoredProcedure,
-            "INV_DashboardInvoiceCounttest1_New",
-            param);
-    }
+            param[0] = new SqlParameter("@UserCode", UserCode);
+            param[1] = new SqlParameter("@RegionID", Region);
+            param[2] = new SqlParameter("@productID", productID);
+            param[3] = new SqlParameter("@branchid", branchid);
+            param[4] = new SqlParameter("@RegionName", RegionName);
 
-    // ==========================
-    // Total Branch Count
-    // ==========================
+            return SqlHelper.ExecuteDataset(
+                con,
+                CommandType.StoredProcedure,
+                "INV_DashboardInvoiceCounttest1_New",
+                param);
+        }
 
-    public DataSet GetTotalBranches(string UserCode)
-    {
-        param = new SqlParameter[1];
+        // ==========================
+        // Total Branch Count
+        // ==========================
 
-        param[0] = new SqlParameter("@UserCode", UserCode);
+        public DataSet GetTotalBranches(string UserCode)
+        {
+            param = new SqlParameter[1];
 
-        return SqlHelper.ExecuteDataset(
-            con,
-            CommandType.StoredProcedure,
-            "USP_GetTotalBranches",
-            param);
-    }
+            param[0] = new SqlParameter("@UserCode", UserCode);
 
-    // ==========================
-    // Product Graph
-    // ==========================
+            return SqlHelper.ExecuteDataset(
+                con,
+                CommandType.StoredProcedure,
+                "USP_GetTotalBranches",
+                param);
+        }
 
-    public DataTable DashboardCountNew(
-        string UserCode,
-        string regionID,
-        string branchID,
-        string product)
-    {
-        param = new SqlParameter[4];
+        // ==========================
+        // Product Graph
+        // ==========================
 
-        param[0] = new SqlParameter("@UserCode", UserCode);
-        param[1] = new SqlParameter("@regionID", regionID);
-        param[2] = new SqlParameter("@branchID", branchID);
-        param[3] = new SqlParameter("@product", product);
+        public DataTable DashboardCountNew(
+            string UserCode,
+            string regionID,
+            string branchID,
+            string product)
+        {
+            param = new SqlParameter[4];
 
-        DataSet ds = SqlHelper.ExecuteDataset(
-            con,
-            CommandType.StoredProcedure,
-            "DashboardCountNew",
-            param);
+            param[0] = new SqlParameter("@UserCode", UserCode);
+            param[1] = new SqlParameter("@regionID", regionID);
+            param[2] = new SqlParameter("@branchID", branchID);
+            param[3] = new SqlParameter("@product", product);
 
-        if (ds != null && ds.Tables.Count > 0)
-            return ds.Tables[0];
+            DataSet ds = SqlHelper.ExecuteDataset(
+                con,
+                CommandType.StoredProcedure,
+                "DashboardCountNew",
+                param);
 
-        return new DataTable();
-    }
+            if (ds != null && ds.Tables.Count > 0)
+                return ds.Tables[0];
 
-    // ==========================
-    // Vendor Graph
-    // ==========================
+            return new DataTable();
+        }
 
-    public DataTable vendorProductsCharts_New(
-        int UserCode,
-        string branchID,
-        string regionID,
-        string product)
-    {
-        param = new SqlParameter[4];
+        // ==========================
+        // Vendor Graph
+        // ==========================
 
-        param[0] = new SqlParameter("@UserCode", UserCode);
-        param[1] = new SqlParameter("@branchID", branchID);
-        param[2] = new SqlParameter("@regionID", regionID);
-        param[3] = new SqlParameter("@product", product);
+        public DataTable vendorProductsCharts_New(
+            int UserCode,
+            string branchID,
+            string regionID,
+            string product)
+        {
+            param = new SqlParameter[4];
 
-        DataSet ds = SqlHelper.ExecuteDataset(
-            con,
-            CommandType.StoredProcedure,
-            "vendorProductsCharts_New",
-            param);
+            param[0] = new SqlParameter("@UserCode", UserCode);
+            param[1] = new SqlParameter("@branchID", branchID);
+            param[2] = new SqlParameter("@regionID", regionID);
+            param[3] = new SqlParameter("@product", product);
 
-        if (ds != null && ds.Tables.Count > 0)
-            return ds.Tables[0];
+            DataSet ds = SqlHelper.ExecuteDataset(
+                con,
+                CommandType.StoredProcedure,
+                "vendorProductsCharts_New",
+                param);
 
-        return new DataTable();
+            if (ds != null && ds.Tables.Count > 0)
+                return ds.Tables[0];
+
+            return new DataTable();
+        }
     }
 }

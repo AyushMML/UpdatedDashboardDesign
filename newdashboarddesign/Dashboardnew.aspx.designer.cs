@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace newdashboarddesign
+namespace NewDashboard
 {
 
 
-    public partial class Dashboardnew
+    public partial class Dashboardnew : System.Web.UI.Page
     {
         protected global::System.Web.UI.WebControls.Label lblDamageStockByVendor;
     }
